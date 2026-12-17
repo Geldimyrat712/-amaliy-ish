@@ -1,0 +1,16 @@
+{% extends "dashboard/base_dash.html" %}
+{% load shop_extras %}
+{% block dash_content %}
+<h1 class="dash-title font-serif mb-3">Mijozlar</h1>
+<form method="get" class="d-flex gap-2 mb-3"><input type="search" name="q" value="{{ q }}" class="form-control" style="max-width:340px" placeholder="Ism, login yoki telefon"><button class="btn btn-green">Qidirish</button></form>
+<div class="table-card"><div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Mijoz</th><th>Aloqa</th><th>Manzil</th><th class="text-center">Buyurtmalar</th><th class="text-end">Sarflagan</th><th>Ro'yxatdan o'tgan</th></tr></thead>
+  <tbody>
+  {% for c in page_obj %}
+    <tr><td><div class="d-flex align-items-center gap-2"><span class="avatar">{{ c.display_name|slice:":1"|upper }}</span><div><strong>{{ c.display_name }}</strong><br><small class="text-muted">@{{ c.username }}</small></div></div></td>
+    <td>{{ c.phone|default:"—" }}<br><small class="text-muted">{{ c.email }}</small></td><td><small>{{ c.address|default:"—" }}</small></td>
+    <td class="text-center">{{ c.order_count }}</td><td class="text-end">{{ c.spent|default:0|money }}</td><td>{{ c.date_joined|date:"d.m.Y" }}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">Mijozlar topilmadi.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% include "partials/_pagination.html" %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% if messages %}
+  {% for message in messages %}
+    <div class="js-flash d-none" data-level="{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+  <noscript>
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  </noscript>
+{% endif %}

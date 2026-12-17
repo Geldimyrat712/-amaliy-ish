@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Boshqaruv paneli — {{ RESTAURANT.name }}{% endblock %}
+{% block extra_head %}<link href="{% static 'css/dashboard.css' %}" rel="stylesheet">{% endblock %}
+{% block body_class %}dash{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="dash-wrap">
+  <aside class="dash-side">
+    <h6>Boshqaruv</h6>
+    <a href="{% url 'dashboard:index' %}" class="{% if active == 'index' %}active{% endif %}">📊 Dashboard</a>
+    <a href="{% url 'dashboard:orders' %}" class="{% if active == 'orders' %}active{% endif %}">🧾 Buyurtmalar</a>
+    <a href="{% url 'dashboard:customers' %}" class="{% if active == 'customers' %}active{% endif %}">👥 Mijozlar</a>
+    <a href="{% url 'dashboard:reports' %}" class="{% if active == 'reports' %}active{% endif %}">📈 Hisobotlar</a>
+    <h6>Admin panel</h6>
+    <a href="{% url 'admin:menu_dish_changelist' %}">🍽️ Taomlar</a>
+    <a href="{% url 'admin:menu_dish_add' %}">➕ Yangi taom</a>
+    <a href="{% url 'admin:menu_category_changelist' %}">🗂 Kategoriyalar</a>
+    <a href="{% url 'admin:reviews_review_changelist' %}">⭐ Izohlar</a>
+    <a href="{% url 'admin:index' %}">⚙️ To'liq admin panel</a>
+    <h6>Sayt</h6>
+    <a href="{% url 'menu:home' %}">🌐 Saytga qaytish</a>
+  </aside>
+  <section class="dash-main">{% block dash_content %}{% endblock %}</section>
+</div>
+{% endblock %}

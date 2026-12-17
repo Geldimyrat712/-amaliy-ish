@@ -1,0 +1,226 @@
+/* ===== Zarrin Dasturxon — yashil / oq / oltin mavzu ===== */
+:root{
+  --green-900:#0a2e22; --green-800:#0f3d2e; --green-700:#16543d; --green-600:#1f6b4c; --green-500:#2e8b57; --green-100:#e5f2ea;
+  --gold:#c9a227; --gold-light:#e6c65c; --gold-dark:#a8841a;
+  --cream:#faf7ee; --ink:#1d2b25; --muted:#6b7b73; --white:#fff;
+  --radius:18px; --shadow:0 10px 30px rgba(15,61,46,.12); --shadow-lg:0 20px 50px rgba(15,61,46,.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.brand-name,.font-serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif;color:var(--green-800)}
+a{color:var(--green-600);text-decoration:none}
+a:hover{color:var(--gold-dark)}
+img{max-width:100%}
+main{min-height:60vh}
+::selection{background:var(--gold-light);color:var(--green-900)}
+
+/* ---------- Navbar ---------- */
+.site-nav{background:rgba(10,46,34,.96);backdrop-filter:blur(10px);position:sticky;top:0;z-index:1030;padding:.55rem 0;transition:box-shadow .3s}
+.site-nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.site-nav .navbar-brand{display:flex;align-items:center;gap:.6rem;color:var(--gold-light)}
+.site-nav .brand-name{font-size:1.35rem;color:var(--gold-light);letter-spacing:.3px}
+.site-nav .brand-logo{width:40px;height:40px}
+.site-nav .nav-link{color:rgba(255,255,255,.85);font-weight:500;position:relative;padding:.5rem .9rem}
+.site-nav .nav-link::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.2rem;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.site-nav .nav-link:hover,.site-nav .nav-link.active{color:var(--gold-light)}
+.site-nav .nav-link:hover::after,.site-nav .nav-link.active::after{transform:scaleX(1)}
+.site-nav .navbar-toggler{border-color:rgba(255,255,255,.4)}
+.site-nav .navbar-toggler-icon{filter:invert(1)}
+.cart-btn{position:relative;color:#fff;border:1px solid rgba(230,198,92,.5);border-radius:50px;padding:.4rem 1rem;display:inline-flex;align-items:center;gap:.4rem}
+.cart-btn:hover{background:rgba(230,198,92,.15);color:var(--gold-light)}
+.cart-badge{background:var(--gold);color:var(--green-900);font-size:.72rem;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.cart-badge.bump{animation:bump .45s}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* ---------- Tugmalar ---------- */
+.btn{border-radius:50px;font-weight:500;padding:.55rem 1.4rem;transition:transform .2s,box-shadow .3s,background .3s}
+.btn-gold{position:relative;overflow:hidden;color:var(--green-900);background:linear-gradient(135deg,var(--gold-light),var(--gold));border:0;box-shadow:0 6px 16px rgba(201,162,39,.35)}
+.btn-gold:hover{color:var(--green-900);transform:translateY(-3px);box-shadow:0 12px 24px rgba(201,162,39,.5)}
+.btn-gold:active{transform:translateY(0)}
+.btn-gold::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-gold:hover::before{left:130%}
+.btn-green{color:#fff;background:linear-gradient(135deg,var(--green-600),var(--green-800));border:0;box-shadow:0 6px 16px rgba(15,61,46,.3)}
+.btn-green:hover{color:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,61,46,.4)}
+.btn-outline-green{color:var(--green-700);border:2px solid var(--green-700);background:transparent}
+.btn-outline-green:hover{background:var(--green-700);color:#fff;transform:translateY(-2px)}
+.btn-outline-gold{color:var(--gold-light);border:2px solid var(--gold);background:transparent}
+.btn-outline-gold:hover{background:var(--gold);color:var(--green-900);transform:translateY(-2px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:ripple .6s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+.btn.pulse{animation:pulse .5s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,39,.7)}100%{box-shadow:0 0 0 18px rgba(201,162,39,0)}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;background:radial-gradient(circle at 80% 20%,rgba(201,162,39,.18),transparent 45%),linear-gradient(135deg,var(--green-900),var(--green-700));padding:5rem 0 6rem;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:60px;background:var(--cream);clip-path:ellipse(60% 100% at 50% 100%)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.15}
+.hero h1 span{color:var(--gold-light)}
+.hero .lead{color:rgba(255,255,255,.85);max-width:520px}
+.hero-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold-light);border-radius:50px;padding:.25rem 1rem;font-size:.85rem;margin-bottom:1rem;letter-spacing:.5px}
+.hero-stats{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats strong{display:block;font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--gold-light)}
+.hero-stats small{color:rgba(255,255,255,.7)}
+.hero-visual{position:relative;height:420px}
+.hero-dish{position:absolute;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:var(--shadow-lg);animation:float 6s ease-in-out infinite}
+.hero-dish.d1{width:290px;height:290px;top:20px;left:50%;transform:translateX(-50%)}
+.hero-dish.d2{width:170px;height:170px;bottom:0;left:6%;animation-delay:-2s}
+.hero-dish.d3{width:150px;height:150px;bottom:20px;right:4%;animation-delay:-4s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.hero-dish.d1{animation-name:float1}
+@keyframes float1{0%,100%{margin-top:0}50%{margin-top:-14px}}
+
+/* ---------- Bo'limlar ---------- */
+.section{padding:4.5rem 0}
+.section-title{text-align:center;margin-bottom:2.8rem}
+.section-title small{color:var(--gold-dark);text-transform:uppercase;letter-spacing:3px;font-weight:600;font-size:.78rem}
+.section-title h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-top:.3rem}
+.section-title .divider{width:70px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:.9rem auto 0;border-radius:3px}
+.page-head{background:linear-gradient(135deg,var(--green-900),var(--green-700));color:#fff;padding:2.6rem 0 2.2rem;margin-bottom:2rem}
+.page-head h1{color:#fff;margin:0}
+.page-head p{margin:.3rem 0 0;color:rgba(255,255,255,.75)}
+.page-head .breadcrumb-lite a{color:var(--gold-light)}
+
+/* kategoriya kartalari */
+.cat-card{display:block;background:#fff;border-radius:var(--radius);padding:1.6rem 1rem;text-align:center;box-shadow:var(--shadow);border:1px solid transparent;transition:transform .3s,border-color .3s,box-shadow .3s;height:100%;color:var(--ink)}
+.cat-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:var(--shadow-lg);color:var(--ink)}
+.cat-card .icon{font-size:2.4rem;display:block;margin-bottom:.4rem;transition:transform .4s}
+.cat-card:hover .icon{transform:scale(1.25) rotate(-8deg)}
+.cat-card h3{font-size:1.1rem;margin:0}
+.cat-card small{color:var(--muted)}
+
+/* taom kartalari */
+.dish-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.dish-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.dish-img-wrap{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:var(--green-100)}
+.dish-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish-card:hover .dish-img-wrap img{transform:scale(1.08)}
+.dish-cat{position:absolute;left:12px;top:12px;background:rgba(10,46,34,.85);color:var(--gold-light);font-size:.75rem;padding:.2rem .7rem;border-radius:50px}
+.dish-badge{position:absolute;right:12px;top:12px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--green-900);font-size:.72rem;font-weight:600;padding:.2rem .7rem;border-radius:50px}
+.dish-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.dish-title{font-size:1.15rem;margin:0 0 .2rem}
+.dish-title a{color:var(--green-800)}
+.dish-desc{color:var(--muted);font-size:.88rem;flex:1;margin:.4rem 0 .9rem}
+.dish-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.price{font-weight:600;color:var(--green-700);font-size:1.05rem;white-space:nowrap}
+.stars{color:var(--gold);letter-spacing:1px;font-size:.95rem}
+.stars .off{color:#d9d9d2}
+.dish-rating small{color:var(--muted)}
+
+/* filtr paneli */
+.filter-bar{background:#fff;border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);margin-bottom:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem 1rem;border-radius:50px;background:#fff;border:1px solid #dfe7e2;color:var(--ink);font-size:.9rem;transition:all .25s;white-space:nowrap}
+.chip:hover{border-color:var(--gold);color:var(--green-800);transform:translateY(-2px)}
+.chip.active{background:linear-gradient(135deg,var(--green-600),var(--green-800));color:#fff;border-color:transparent}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:thin}
+
+/* ---------- Formalar ---------- */
+.form-control,.form-select{border-radius:12px;padding:.65rem .9rem;border:1.5px solid #d9e3dd}
+.form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 .22rem rgba(201,162,39,.2)}
+.form-check-input:checked{background-color:var(--green-600);border-color:var(--green-600)}
+.auth-card,.panel{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem}
+.auth-wrap{max-width:560px;margin:0 auto}
+.auth-card h1{font-size:1.8rem}
+.errorlist{list-style:none;padding:0;margin:0;color:#b42318;font-size:.9rem}
+.pay-option{display:block;position:relative}
+.pay-option input{position:absolute;opacity:0}
+.pay-option label{display:block;border:2px solid #dfe7e2;border-radius:12px;padding:.7rem 1rem;cursor:pointer;transition:all .25s;background:#fff}
+.pay-option input:checked + label{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px rgba(201,162,39,.2)}
+.pay-option label:hover{border-color:var(--gold-light)}
+
+/* ---------- Savat ---------- */
+.cart-row{display:flex;gap:1rem;align-items:center;background:#fff;border-radius:var(--radius);padding:.9rem;box-shadow:var(--shadow);margin-bottom:1rem;transition:opacity .3s,transform .3s}
+.cart-row.removing{opacity:0;transform:translateX(40px)}
+.cart-row img{width:96px;height:76px;object-fit:cover;border-radius:12px}
+.cart-row .info{flex:1;min-width:0}
+.qty{display:inline-flex;align-items:center;border:1.5px solid #dfe7e2;border-radius:50px;overflow:hidden;background:#fff}
+.qty button{border:0;background:transparent;width:36px;height:36px;font-size:1.2rem;color:var(--green-700);transition:background .2s}
+.qty button:hover{background:var(--green-100)}
+.qty input{width:44px;text-align:center;border:0;font-weight:600;background:transparent;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.summary{position:sticky;top:90px}
+.summary .line{display:flex;justify-content:space-between;padding:.45rem 0}
+.summary .grand{border-top:2px dashed #e0e8e3;margin-top:.6rem;padding-top:.9rem;font-weight:700;font-size:1.2rem;color:var(--green-800)}
+
+/* ---------- Buyurtma holatlari ---------- */
+.status-badge{display:inline-block;padding:.25rem .8rem;border-radius:50px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.status-new{background:#dbeafe;color:#1e40af}
+.status-accepted{background:#ede9fe;color:#5b21b6}
+.status-preparing{background:#fef3c7;color:#92400e}
+.status-ready{background:#d1fae5;color:#065f46}
+.status-delivered{background:#bbf7d0;color:#14532d}
+.status-cancelled{background:#fee2e2;color:#991b1b}
+.pay-pending{background:#fef3c7;color:#92400e}.pay-paid{background:#bbf7d0;color:#14532d}.pay-refunded{background:#e5e7eb;color:#374151}.pay-cancelled{background:#fee2e2;color:#991b1b}
+.timeline{display:flex;justify-content:space-between;position:relative;margin:1.5rem 0 .5rem;padding:0}
+.timeline::before{content:"";position:absolute;top:19px;left:10%;right:10%;height:4px;background:#e1e9e4;z-index:0}
+.timeline .step{flex:1;text-align:center;position:relative;z-index:1;list-style:none}
+.timeline .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #cfdcd5;display:flex;align-items:center;justify-content:center;margin:0 auto .4rem;font-weight:700;color:#9aaba2;transition:all .4s}
+.timeline .label{font-size:.78rem;color:var(--muted)}
+.timeline .done .dot{background:var(--green-600);border-color:var(--green-600);color:#fff}
+.timeline .current .dot{background:var(--gold);border-color:var(--gold);color:var(--green-900);animation:pulse 1.6s infinite}
+.timeline .current .label,.timeline .done .label{color:var(--green-800);font-weight:600}
+.order-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin-bottom:1rem;transition:transform .25s}
+.order-card:hover{transform:translateY(-3px)}
+
+/* ---------- Sharhlar ---------- */
+.review{background:#fff;border-radius:var(--radius);padding:1.1rem 1.3rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green-600),var(--green-800));color:var(--gold-light);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.star-input{display:inline-flex;flex-direction:row-reverse;gap:.15rem}
+.star-input input{position:absolute;opacity:0}
+.star-input label{font-size:2rem;color:#d9d9d2;cursor:pointer;transition:color .2s,transform .2s;line-height:1}
+.star-input label:hover,.star-input label:hover ~ label,.star-input input:checked ~ label{color:var(--gold)}
+.star-input label:hover{transform:scale(1.2)}
+.testimonial{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);height:100%;border-top:4px solid var(--gold)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--green-900);color:rgba(255,255,255,.75);padding:3.2rem 0 1.2rem;margin-top:4rem}
+.site-footer h5{color:var(--gold-light);font-size:1.1rem}
+.site-footer a{color:rgba(255,255,255,.75)}
+.site-footer a:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.85rem}
+
+/* ---------- Yordamchi (chat) ---------- */
+.chat-fab{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--green-900);font-size:1.7rem;box-shadow:0 10px 28px rgba(0,0,0,.3);z-index:1040;transition:transform .25s}
+.chat-fab:hover{transform:scale(1.1) rotate(-6deg)}
+.chat-box{position:fixed;right:22px;bottom:96px;width:350px;max-width:calc(100vw - 28px);height:480px;max-height:calc(100vh - 130px);background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden;z-index:1040;animation:pop .3s}
+.chat-box.open{display:flex}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+.chat-head{background:linear-gradient(135deg,var(--green-800),var(--green-600));color:#fff;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.chat-head strong{display:block;color:var(--gold-light)}
+.chat-head small{opacity:.8}
+.chat-head button{background:transparent;border:0;color:#fff;font-size:1.4rem}
+.chat-body{flex:1;overflow-y:auto;padding:1rem;background:#f4f8f5}
+.msg{max-width:85%;padding:.6rem .9rem;border-radius:16px;margin-bottom:.6rem;font-size:.9rem;animation:pop .25s;word-wrap:break-word}
+.msg.bot{background:#fff;border:1px solid #e1ebe5;border-bottom-left-radius:4px}
+.msg.me{background:var(--green-700);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg a.msg-link{display:inline-block;margin:.35rem .3rem 0 0;font-size:.8rem;background:var(--gold-light);color:var(--green-900);padding:.15rem .7rem;border-radius:50px}
+.chat-chips{padding:.5rem .8rem 0;display:flex;gap:.4rem;flex-wrap:wrap;background:#fff}
+.chat-chips button{border:1px solid var(--gold);background:#fffaf0;color:var(--green-800);border-radius:50px;font-size:.76rem;padding:.2rem .7rem}
+.chat-chips button:hover{background:var(--gold-light)}
+.chat-form{display:flex;gap:.5rem;padding:.7rem;background:#fff}
+.chat-form input{flex:1;border:1.5px solid #dfe7e2;border-radius:50px;padding:.45rem .9rem;outline:none}
+.chat-form input:focus{border-color:var(--gold)}
+.chat-form button{border:0;border-radius:50%;width:40px;height:40px;background:var(--green-700);color:#fff}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#9bb0a5;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* ---------- Toast & xabarlar ---------- */
+.toast-stack{position:fixed;top:84px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:.6rem;max-width:calc(100vw - 32px)}
+.toast-item{background:var(--green-800);color:#fff;border-left:5px solid var(--gold);padding:.75rem 1.1rem;border-radius:12px;box-shadow:var(--shadow-lg);animation:slideIn .4s;min-width:240px}
+.toast-item.error,.toast-item.danger{border-left-color:#ef4444}
+.toast-item.out{animation:slideOut .4s forwards}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes slideOut{to{opacity:0;transform:translateX(60px)}}
+
+/* ---------- Animatsiyalar ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty .big{font-size:3.5rem}
+.pagination .page-link{color:var(--green-700);border-radius:10px;margin:0 2px;border:0}
+.pagination .active .page-link{background:var(--green-700);color:#fff}
+
+@media (max-width:991px){.hero{padding:3rem 0 5rem}.hero-visual{height:320px;margin-top:2rem}.hero-dish.d1{width:220px;height:220px}.hero-dish.d2{width:120px;height:120px}.hero-dish.d3{width:105px;height:105px}.summary{position:static}}
+@media (max-width:575px){.cart-row{flex-wrap:wrap}.cart-row img{width:72px;height:60px}.timeline .label{font-size:.62rem}.timeline .dot{width:32px;height:32px}.timeline::before{top:15px}.auth-card,.panel{padding:1.3rem}}

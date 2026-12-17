@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Profilim — {{ RESTAURANT.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container"><h1 class="font-serif">Mening profilim</h1><p>{{ user.display_name }} · @{{ user.username }}</p></div></div>
+<div class="container"><div class="row g-4">
+  <div class="col-lg-7"><div class="panel">
+    <h2 class="h4 mb-3">Shaxsiy ma'lumotlar</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="row"><div class="col-sm-6">{% include "partials/_field.html" with field=form.first_name %}</div><div class="col-sm-6">{% include "partials/_field.html" with field=form.last_name %}</div></div>
+      {% include "partials/_field.html" with field=form.email %}
+      {% include "partials/_field.html" with field=form.phone %}
+      {% include "partials/_field.html" with field=form.address %}
+      <button class="btn btn-green" type="submit">Saqlash</button>
+    </form>
+  </div></div>
+  <div class="col-lg-5"><div class="panel">
+    <h2 class="h4">Buyurtmalarim</h2>
+    <p class="text-muted">Jami buyurtmalar: <strong>{{ orders_count }}</strong></p>
+    {% for o in recent_orders %}
+    <a class="d-flex justify-content-between align-items-center py-2 border-bottom" href="{{ o.get_absolute_url }}"><span>{{ o.number }}<br><small class="text-muted">{{ o.created_at|date:"d.m.Y H:i" }}</small></span><span class="status-badge {{ o.status|status_class }}">{{ o.get_status_display }}</span></a>
+    {% empty %}<p class="text-muted">Hali buyurtma bermagansiz.</p>{% endfor %}
+    <a href="{% url 'orders:order_list' %}" class="btn btn-outline-green mt-3">Barcha buyurtmalar</a>
+  </div></div>
+</div></div>
+{% endblock %}

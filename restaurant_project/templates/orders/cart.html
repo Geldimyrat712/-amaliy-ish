@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Savat — {{ RESTAURANT.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container"><h1 class="font-serif">Savat</h1><p>Tanlangan taomlar va ularning miqdori</p></div></div>
+<div class="container">
+  {% if items %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {% for row in items %}
+      <div class="cart-row">
+        <img src="{{ row.dish.image_url }}" alt="{{ row.dish.name }}">
+        <div class="info">
+          <a href="{{ row.dish.get_absolute_url }}" class="fw-semibold">{{ row.dish.name }}</a>
+          <div class="text-muted small">{{ row.dish.price|money }} / dona</div>
+          <div class="fw-semibold text-success d-md-none js-subtotal-mobile">{{ row.subtotal|money }}</div>
+        </div>
+        <form method="post" action="{% url 'orders:cart_update' row.dish.pk %}" class="qty-form">
+          {% csrf_token %}
+          <div class="qty">
+            <button type="button" data-qty="-" aria-label="Kamaytirish">−</button>
+            <input type="number" name="quantity" value="{{ row.quantity }}" min="0" max="{{ max_qty }}" aria-label="Soni">
+            <button type="button" data-qty="+" aria-label="Ko'paytirish">+</button>
+          </div>
+          <noscript><button class="btn btn-sm btn-green mt-1" type="submit">Yangilash</button></noscript>
+        </form>
+        <div class="fw-semibold text-success text-end d-none d-md-block js-subtotal" style="min-width:110px">{{ row.subtotal|money }}</div>
+        <form method="post" action="{% url 'orders:cart_remove' row.dish.pk %}" class="js-remove-item">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger" type="submit" title="O'chirish" aria-label="O'chirish">🗑</button>
+        </form>
+      </div>
+      {% endfor %}
+      <a href="{% url 'menu:menu_list' %}" class="btn btn-outline-green mt-2">← Menyuga qaytish</a>
+    </div>
+    <div class="col-lg-4">
+      <div class="panel summary">
+        <h2 class="h4 mb-3">Buyurtma xulosasi</h2>
+        <div class="line"><span>Mahsulotlar</span><strong id="cartTotal2">{{ total|money }}</strong></div>
+        <div class="line"><span>Yetkazib berish</span><strong class="text-success">Bepul</strong></div>
+        <div class="line grand"><span>Jami</span><span id="cartTotal">{{ total|money }}</span></div>
+        <a href="{% url 'orders:checkout' %}" class="btn btn-gold btn-lg w-100 mt-3">Buyurtma berish →</a>
+        {% if not user.is_authenticated %}<p class="small text-muted mt-2 mb-0">Buyurtma berish uchun tizimga kirishingiz so'raladi.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty"><div class="big">🛒</div><h2 class="h3">Savatingiz bo'sh</h2><p>Menyudan mazali taomlar tanlang.</p><a href="{% url 'menu:menu_list' %}" class="btn btn-gold btn-lg">Menyuga o'tish</a></div>
+  {% endif %}
+</div>
+{% endblock %}

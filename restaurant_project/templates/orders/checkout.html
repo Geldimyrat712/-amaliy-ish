@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Buyurtma berish — {{ RESTAURANT.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container"><h1 class="font-serif">Buyurtmani rasmiylashtirish</h1><p>Aloqa va yetkazib berish ma'lumotlarini kiriting</p></div></div>
+<div class="container">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="panel">
+          {% if form.errors %}<div class="alert alert-danger">Iltimos, quyidagi xatolarni tuzating.</div>{% endif %}
+          {% include "partials/_field.html" with field=form.customer_name %}
+          {% include "partials/_field.html" with field=form.phone %}
+          {% include "partials/_field.html" with field=form.address %}
+          {% include "partials/_field.html" with field=form.note %}
+          <label class="form-label fw-medium">{{ form.payment_method.label }}</label>
+          <div class="row g-2">
+            {% for radio in form.payment_method %}
+            <div class="col-sm-6"><div class="pay-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div></div>
+            {% endfor %}
+          </div>
+          {% for error in form.payment_method.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="panel summary">
+          <h2 class="h4 mb-3">Sizning buyurtmangiz</h2>
+          {% for row in items %}
+          <div class="line"><span>{{ row.dish.name }} <small class="text-muted">× {{ row.quantity }}</small></span><strong>{{ row.subtotal|money }}</strong></div>
+          {% endfor %}
+          <div class="line grand"><span>Jami</span><span>{{ total|money }}</span></div>
+          <button type="submit" class="btn btn-gold btn-lg w-100 mt-3">✔ Buyurtmani tasdiqlash</button>
+          <a href="{% url 'orders:cart' %}" class="btn btn-link w-100 mt-1">← Savatga qaytish</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

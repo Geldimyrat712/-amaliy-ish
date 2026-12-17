@@ -1,0 +1,40 @@
+{% extends "dashboard/base_dash.html" %}
+{% load shop_extras %}
+{% block dash_content %}
+<h1 class="dash-title font-serif mb-3">Buyurtmalarni boshqarish</h1>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input type="search" name="q" value="{{ q }}" class="form-control" style="max-width:340px" placeholder="Raqam, ism yoki telefon bo'yicha qidirish">
+  {% if active_status %}<input type="hidden" name="status" value="{{ active_status }}">{% endif %}
+  <button class="btn btn-green" type="submit">Qidirish</button>
+</form>
+<div class="chips mb-3">
+  <a class="chip {% if not active_status %}active{% endif %}" href="?{% if q %}q={{ q|urlencode }}{% endif %}">Barchasi</a>
+  {% for code, label, count in statuses %}<a class="chip {% if active_status == code %}active{% endif %}" href="?status={{ code }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }} <small>({{ count }})</small></a>{% endfor %}
+</div>
+<div class="table-card">
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr><th>Buyurtma</th><th>Mijoz</th><th>Tarkibi</th><th>Summa / to'lov</th><th style="min-width:210px">Holatni o'zgartirish</th></tr></thead>
+    <tbody>
+    {% for o in page_obj %}
+      <tr>
+        <td><strong>{{ o.number }}</strong><br><small class="text-muted">{{ o.created_at|date:"d.m.Y H:i" }}</small></td>
+        <td>{{ o.customer_name }}<br><small class="text-muted">📞 {{ o.phone }}<br>📍 {{ o.address }}</small></td>
+        <td><small>{% for i in o.items.all %}{{ i.dish_name }} ×{{ i.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</small>{% if o.note %}<br><small class="text-muted">💬 {{ o.note }}</small>{% endif %}</td>
+        <td><strong>{{ o.total|money }}</strong>{% if o.payment %}<br><span class="status-badge pay-{{ o.payment.status }}">{{ o.payment.get_method_display }} · {{ o.payment.get_status_display }}</span>{% endif %}</td>
+        <td>
+          <form method="post" action="{% url 'dashboard:order_set_status' o.pk %}" class="d-flex gap-1">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select name="status" class="form-select form-select-sm" aria-label="Holat">
+              {% for code, label, n in statuses %}<option value="{{ code }}" {% if code == o.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-gold btn-sm" type="submit">OK</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">Buyurtmalar topilmadi.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% include "partials/_pagination.html" %}
+{% endblock %}

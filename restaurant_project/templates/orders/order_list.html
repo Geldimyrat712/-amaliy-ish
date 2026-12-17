@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Buyurtmalarim — {{ RESTAURANT.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="container"><h1 class="font-serif">Buyurtmalar tarixi</h1><p>Barcha buyurtmalaringiz va ularning holati</p></div></div>
+<div class="container">
+  <div class="chips mb-4">
+    <a class="chip {% if not active_status %}active{% endif %}" href="{% url 'orders:order_list' %}">Barchasi</a>
+    {% for code, label in statuses %}<a class="chip {% if active_status == code %}active{% endif %}" href="?status={{ code }}">{{ label }}</a>{% endfor %}
+  </div>
+  {% for order in page_obj %}
+  <div class="order-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><a class="fw-bold fs-5" href="{{ order.get_absolute_url }}">{{ order.number }}</a><div class="text-muted small">{{ order.created_at|date:"d.m.Y H:i" }} · {{ order.items.all|length }} xil taom</div></div>
+      <span class="status-badge {{ order.status|status_class }}">{{ order.get_status_display }}</span>
+      <strong class="text-success fs-5">{{ order.total|money }}</strong>
+      <div class="d-flex gap-2">
+        <a href="{{ order.get_absolute_url }}" class="btn btn-outline-green btn-sm">Batafsil</a>
+        {% if order.can_cancel %}
+        <form method="post" action="{% url 'orders:order_cancel' order.pk %}" data-confirm="Buyurtmani bekor qilmoqchimisiz?">{% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit">Bekor qilish</button></form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="text-muted small mt-2">{% for item in order.items.all %}{{ item.dish_name }} ×{{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+  </div>
+  {% empty %}
+  <div class="empty"><div class="big">📦</div><h2 class="h4">Buyurtmalar topilmadi</h2><a href="{% url 'menu:menu_list' %}" class="btn btn-gold mt-2">Menyuga o'tish</a></div>
+  {% endfor %}
+  {% include "partials/_pagination.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% url 'menu:assistant' as assistant_url %}
+<button class="chat-fab" id="chatFab" type="button" aria-label="Onlayn yordamchi">💬</button>
+<section class="chat-box" id="chatBox" data-url="{{ assistant_url }}" aria-label="Onlayn yordamchi">
+  <div class="chat-head">
+    <div><strong>Onlayn yordamchi</strong><small>Savollaringizga javob beraman</small></div>
+    <button type="button" id="chatClose" aria-label="Yopish">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input type="text" id="chatInput" placeholder="Savolingizni yozing..." maxlength="200">
+    <button type="submit" aria-label="Yuborish">➤</button>
+  </form>
+</section>

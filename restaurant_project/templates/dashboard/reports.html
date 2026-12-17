@@ -1,0 +1,52 @@
+{% extends "dashboard/base_dash.html" %}
+{% load shop_extras %}
+{% block dash_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="dash-title font-serif">Statistika va hisobotlar</h1>
+  <a class="btn btn-green" href="{% url 'dashboard:export_csv' %}?start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">⬇ CSV yuklab olish</a>
+</div>
+<form method="get" class="table-card mb-4"><div class="row g-2 align-items-end">
+  <div class="col-sm-4 col-md-3"><label class="form-label small">Boshlanish sanasi</label><input type="date" name="start" value="{{ start|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-sm-4 col-md-3"><label class="form-label small">Tugash sanasi</label><input type="date" name="end" value="{{ end|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-sm-4 col-md-3"><button class="btn btn-gold w-100" type="submit">Ko'rsatish</button></div>
+</div></form>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="stat-card gold"><div class="label">Tushum</div><div class="value">{{ summary.revenue|money }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="label">Buyurtmalar</div><div class="value">{{ summary.orders }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="label">O'rtacha chek</div><div class="value">{{ summary.average|money }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="label">Bekor qilingan</div><div class="value">{{ summary.cancelled }}</div></div></div>
+</div>
+
+<div class="chart-card mb-4"><h5>Kunlik tushum</h5><div class="chart-box"><canvas id="chartRep"></canvas></div></div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="table-card h-100"><h5 class="font-serif">Kunlar bo'yicha</h5>
+    <div class="table-responsive" style="max-height:380px"><table class="table table-sm"><thead><tr><th>Sana</th><th class="text-center">Buyurtmalar</th><th class="text-end">Tushum</th></tr></thead><tbody>
+    {% for r in series %}<tr><td>{{ r.date|date:"d.m.Y" }}</td><td class="text-center">{{ r.orders }}</td><td class="text-end">{{ r.revenue|money }}</td></tr>{% endfor %}
+    </tbody></table></div></div></div>
+  <div class="col-lg-6">
+    <div class="table-card mb-3"><h5 class="font-serif">Eng ko'p sotilgan taomlar</h5><table class="table table-sm"><thead><tr><th>#</th><th>Taom</th><th class="text-end">Dona</th><th class="text-end">Tushum</th></tr></thead><tbody>
+    {% for d in top_dishes %}<tr><td>{{ forloop.counter }}</td><td>{{ d.dish_name }}</td><td class="text-end">{{ d.sold }}</td><td class="text-end">{{ d.revenue|money }}</td></tr>{% empty %}<tr><td colspan="4" class="text-muted">Ma'lumot yo'q.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="table-card"><h5 class="font-serif">Kategoriyalar bo'yicha</h5><table class="table table-sm"><thead><tr><th>Kategoriya</th><th class="text-end">Dona</th><th class="text-end">Tushum</th></tr></thead><tbody>
+    {% for c in categories %}<tr><td>{{ c.name }}</td><td class="text-end">{{ c.sold }}</td><td class="text-end">{{ c.revenue|money }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">Ma'lumot yo'q.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  if (typeof Chart === "undefined") { document.querySelector(".chart-box").innerHTML = '<p class="text-muted">Grafik uchun internet kerak (Chart.js).</p>'; return; }
+  var d = JSON.parse(document.getElementById("chart-data").textContent);
+  new Chart(document.getElementById("chartRep"), {
+    type: "line",
+    data: { labels: d.labels, datasets: [{ label: "Tushum (so'm)", data: d.revenue, borderColor: "#1f6b4c", backgroundColor: "rgba(201,162,39,.25)", fill: true, tension: .35, borderWidth: 3, pointBackgroundColor: "#c9a227" }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+})();
+</script>
+{% endblock %}

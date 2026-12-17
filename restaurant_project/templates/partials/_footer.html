@@ -1,0 +1,33 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5 class="font-serif">{{ RESTAURANT.name }}</h5>
+        <p>{{ RESTAURANT.slogan }}. Eng yaxshi mahsulotlardan tayyorlangan mazali taomlar — tez va sifatli yetkazib beramiz.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5 class="font-serif">Sahifalar</h5>
+        <ul class="list-unstyled mb-0">
+          <li><a href="{% url 'menu:home' %}">Bosh sahifa</a></li>
+          <li><a href="{% url 'menu:menu_list' %}">Menyu</a></li>
+          <li><a href="{% url 'orders:cart' %}">Savat</a></li>
+          <li><a href="{% url 'orders:order_list' %}">Buyurtmalarim</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5 class="font-serif">Aloqa</h5>
+        <ul class="list-unstyled mb-0">
+          <li>📞 {{ RESTAURANT.phone }}</li>
+          <li>✉️ {{ RESTAURANT.email }}</li>
+          <li>📍 {{ RESTAURANT.address }}</li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h5 class="font-serif">Ish vaqti</h5>
+        <p class="mb-0">{{ RESTAURANT.hours }}</p>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">© {% now "Y" %} {{ RESTAURANT.name }}. Universitet o'quv loyihasi — Restoran buyurtmalarini boshqarish tizimi.</div>
+  </div>
+</footer>

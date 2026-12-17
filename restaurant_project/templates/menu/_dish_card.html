@@ -1,0 +1,26 @@
+{% load shop_extras %}
+<div class="col-sm-6 col-lg-4 reveal">
+  <article class="dish-card h-100">
+    <a href="{{ dish.get_absolute_url }}" class="dish-img-wrap">
+      <img src="{{ dish.image_url }}" alt="{{ dish.name }}" loading="lazy">
+      <span class="dish-cat">{{ dish.category.icon }} {{ dish.category.name }}</span>
+      {% if dish.is_featured %}<span class="dish-badge">★ Tavsiya</span>{% endif %}
+    </a>
+    <div class="dish-body">
+      <h3 class="dish-title"><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+      <div class="dish-rating">
+        {% stars dish.avg_rating %}
+        <small>{% if dish.num_reviews %}{{ dish.avg_rating|floatformat:1 }} ({{ dish.num_reviews }}){% else %}baholanmagan{% endif %}</small>
+      </div>
+      <p class="dish-desc">{{ dish.description|truncatechars:80 }}</p>
+      <div class="dish-footer">
+        <span class="price">{{ dish.price|money }}</span>
+        <form method="post" action="{% url 'orders:cart_add' dish.pk %}" class="js-add-to-cart">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" class="btn btn-gold btn-sm">+ Savatga</button>
+        </form>
+      </div>
+    </div>
+  </article>
+</div>
